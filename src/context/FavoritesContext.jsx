@@ -1,0 +1,3 @@
+import {createContext,useContext,useState} from 'react';
+const C=createContext();
+export function FavoritesProvider({children}){const [favorites,setFavorites]=useState(()=>{try{return JSON.parse(localStorage.getItem('frame-favorites')||'[]')}catch{return []}}); const toggle=m=>setFavorites(v=>{const has=v.some(x=>x.id===m.id);const n=has?v.filter(x=>x.id!==m.id):[...v,m];localStorage.setItem('frame-favorites',JSON.stringify(n));return n}); return <C.Provider value={{favorites,toggle,isFavorite:id=>favorites.some(x=>x.id===id)}}>{children}</C.Provider>}; export const useFavorites=()=>useContext(C);

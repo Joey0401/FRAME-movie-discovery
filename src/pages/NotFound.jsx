@@ -1,0 +1,1 @@
+import {Link} from 'react-router-dom';export default function NotFound(){return <main className="empty page"><span>404 / OUT OF FRAME</span><h1>This page slipped<br/>past the cut.</h1><Link className="primary-btn" to="/">RETURN HOME ↗</Link></main>}

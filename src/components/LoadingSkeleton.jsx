@@ -1,0 +1,1 @@
+export function CardSkeleton(){return <div className="skeleton-card"><div className="sk-poster"/><div className="sk-line"/><div className="sk-line short"/></div>};export default function LoadingSkeleton({cards=6}){return <div className="movie-grid">{Array.from({length:cards},(_,i)=><CardSkeleton key={i}/>)}</div>}
